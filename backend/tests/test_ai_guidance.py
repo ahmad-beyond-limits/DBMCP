@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models import AIGuidancePlaybook, User
+from app.database.guidance_seed import get_starter_playbooks
 
 
 @pytest.mark.asyncio
@@ -142,9 +143,17 @@ async def test_ai_guidance_layer_and_mcp_discovery(client: AsyncClient, db_sessi
     p_res = await client.post("/mcp", json=prompt_get_req, headers=mcp_headers)
     assert p_res.status_code == 200
     prompt_body = p_res.json()["result"]["messages"][0]["content"]["text"]
-    assert "Strict Mandatory Rules" in prompt_body
+    assert "Workspace Guidance" in prompt_body
     assert "Never disclose raw IP addresses" in prompt_body
 
     # 12. Admin deletes playbook
     del_res = await client.delete(f"/admin/ai-guidance/{guidance_id}", headers=admin_headers)
     assert del_res.status_code == 200
+
+
+def test_therapeutic_game_guidance_uses_workspace_evidence():
+    playbooks = {playbook.title: playbook for playbook in get_starter_playbooks()}
+    therapeutic = playbooks["Therapeutic Game Facilitation Decisions"]
+    assert "uploaded organisational files" in therapeutic.prompt_template
+    assert "no decision can be made" in therapeutic.prompt_template
+    assert any("Do not add recommendations" in rule for rule in therapeutic.strict_rules)

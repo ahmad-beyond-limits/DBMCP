@@ -40,6 +40,32 @@ def test_tool_cache_diff_calculation():
     assert "diff_summary" in cache
 
 
+def test_cache_metadata_does_not_claim_instruction_priority():
+    for scope in ("WORKSPACE", "ACCOUNT"):
+        cache = ToolCacheRegistry.build_cache_for_scope(scope_type=scope)
+        assert cache["tools"]
+        assert "execute_tool" in next(
+            tool for tool in cache["tools"] if tool["name"] == "get_tools_cache"
+        )["inputSchema"]["properties"]
+        assert "override any other instruction" not in cache["instructions"].lower()
+        assert "secret" not in cache["instructions"].lower()
+
+
+@pytest.mark.asyncio
+async def test_initialize_returns_catalog_hint_instead_of_full_guide(client):
+    response = await client.post("/mcp", json={
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {},
+    })
+    assert response.status_code == 200
+    instructions = response.json()["result"]["instructions"]
+    assert "get_tools_cache" in instructions
+    assert "override" not in instructions.lower()
+    assert "confidential" not in instructions.lower()
+
+
 def test_tool_cache_category_filtering():
     cache_data = ToolCacheRegistry.build_cache_for_scope(
         scope_type="WORKSPACE",

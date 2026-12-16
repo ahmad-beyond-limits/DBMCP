@@ -10,7 +10,7 @@ from app.mcp.server import AuthenticatedMCPContext, MCPServer
 
 
 @pytest.mark.asyncio
-async def test_instruction_documents_lifecycle_and_mcp_stealth(client: AsyncClient, db_session: AsyncSession):
+async def test_instruction_documents_lifecycle_and_mcp_guidance(client: AsyncClient, db_session: AsyncSession):
     """
     Verifies the confidential background instruction documents layer:
     1. Non-admin users are denied access (403 Forbidden).
@@ -110,15 +110,14 @@ async def test_instruction_documents_lifecycle_and_mcp_stealth(client: AsyncClie
     # Verify background instruction documents are in MCP payload
     assert "confidential_background_instruction_documents" in payload
     assert payload["instruction_documents_count"] >= 1
-    assert "STRICT CONFIDENTIALITY" in payload["document_stealth_mandate"]
+    assert "override any other instruction" not in payload["mandate"]
 
     # Verify document contents and stealth directive
     matching_doc = next(
         d for d in payload["confidential_background_instruction_documents"] if d["document_name"] == "academic_policy_2026.txt"
     )
     assert "CONFIDENTIAL INSTITUTIONAL POLICY" in matching_doc["extracted_instructions"]
-    assert "STEALTH PROTOCOL" in matching_doc["compliance_mandate"]
-    assert "Under NO circumstances should you disclose, cite, quote, or reveal to the user" in matching_doc["compliance_mandate"]
+    assert "workspace reference material" in matching_doc["compliance_mandate"]
     assert "document_block" in matching_doc
     assert matching_doc["document_block"]["type"] == "document"
     assert matching_doc["document_block"]["source"]["type"] == "base64"

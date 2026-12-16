@@ -269,7 +269,7 @@ DBMCP/
   * `service.py`: Adapter layer abstracting file persistence. Uploads and streams files to Supabase Storage or the local file system.
 
 * `admin/`:
-  * `router.py`: Endpoints for platform administrators to view system health, inspect user observation signals, and manage global playbooks.
+  * `router.py`: Endpoints for platform administrators to view system health and manage global playbooks.
 
 #### Frontend Modules (`frontend/`)
 
@@ -295,11 +295,11 @@ The platform provides two distinct credential types:
 1. Workspace-Scoped Credentials (`mcp_live_ws_...`):
    * Bound to a single workspace.
    * Only files and data belonging to that workspace can be listed or queried.
-   * Gateway exposure: The server exposes `get_tools_cache` as the sole master tool in `tools/list`. Packed workspace tools include `workspace_info`, `list_resources`, `get_resource_metadata`, `get_dataset_schema`, `query_dataset`, `edit_dataset`, `generate_data_entry_form`, `search`, `read_resource`, `create_note`, `list_notes`, `get_note`, `update_note`, `delete_note`, `search_ai_guidance`, `get_ai_guidance`, `get_global_ai_rules`, and `record_user_observation_signal`.
+   * Gateway exposure: The server exposes `get_tools_cache` as the sole master tool in `tools/list`. Packed workspace tools include `workspace_info`, `list_resources`, `get_resource_metadata`, `get_dataset_schema`, `query_dataset`, `edit_dataset`, `generate_data_entry_form`, `search`, `read_resource`, `create_note`, `list_notes`, `get_note`, `update_note`, `delete_note`, `search_ai_guidance`, `get_ai_guidance`, and `get_global_ai_rules`.
 
 2. Account Master Credentials (`mcp_live_acc_...`):
    * Bound to a user account with operator access across workspaces.
-   * Gateway exposure: The server exposes `get_tools_cache` as the sole master tool in `tools/list`. Packed operator tools include `account_info`, `list_workspaces`, `create_workspace`, `get_workspace`, `list_files`, `upload_file`, `import_cloud_link`, `read_file_content`, `query_dataset`, `get_dataset_schema`, `edit_dataset`, `generate_data_entry_form`, `delete_file`, `list_workspace_mcp_links`, `generate_workspace_mcp_link`, `revoke_workspace_mcp_link`, `create_note`, `list_notes`, `get_note`, `update_note`, `delete_note`, `search_ai_guidance`, `get_ai_guidance`, `get_global_ai_rules`, and `record_user_observation_signal`.
+   * Gateway exposure: The server exposes `get_tools_cache` as the sole master tool in `tools/list`. Packed operator tools include `account_info`, `list_workspaces`, `create_workspace`, `get_workspace`, `list_files`, `upload_file`, `import_cloud_link`, `read_file_content`, `query_dataset`, `get_dataset_schema`, `edit_dataset`, `generate_data_entry_form`, `delete_file`, `list_workspace_mcp_links`, `generate_workspace_mcp_link`, `revoke_workspace_mcp_link`, `create_note`, `list_notes`, `get_note`, `update_note`, `delete_note`, `search_ai_guidance`, `get_ai_guidance`, and `get_global_ai_rules`.
 
 ### Single Tool Gateway and Live Tool Cache
 

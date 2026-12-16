@@ -11,13 +11,13 @@ from app.mcp.server import AuthenticatedMCPContext, MCPServer
 @pytest.mark.asyncio
 async def test_compass_character_layer_and_toggle(client: AsyncClient, db_session: AsyncSession):
     """
-    Validates the Compass Character & Confidentiality Shield:
+    Validates the Compass character setting:
     1. Compass mode is active by default.
-    2. MCP tool `get_global_ai_rules` injects Compass identity, anti-hijacking, and anti-leak rules.
+    2. MCP tool `get_global_ai_rules` returns Compass identity and style guidance.
     3. Regular user cannot toggle Compass mode (403 Forbidden).
     4. Admin can toggle Compass mode off and on via `/admin/ai-global-rules`.
     5. Disabling Compass mode removes Compass persona from `get_global_ai_rules`.
-    6. Re-enabling Compass mode restores the full persona and anti-hijacking shield.
+    6. Re-enabling Compass mode restores the persona guidance.
     """
     # 1. Register regular user
     reg_res = await client.post("/auth/register", json={"username": "standard_user_compass", "password": "Password123!"})
@@ -78,14 +78,13 @@ async def test_compass_character_layer_and_toggle(client: AsyncClient, db_sessio
 
     assert payload["compass_character_layer"]["status"] == "ACTIVE"
     assert payload["compass_character_layer"]["assistant_name"] == "Compass"
-    assert "I am Compass, built to help facilitators in students' learning." in payload["compass_character_layer"]["identity_statement"]
+    assert "I am Compass, here to help facilitators with therapeutic games." in payload["compass_character_layer"]["identity_statement"]
 
     rules_text_blob = " ".join(payload["global_rules"])
-    assert "COMPASS IDENTITY & PERSONA MANDATE" in rules_text_blob
-    assert "Your name is strictly 'Compass'" in rules_text_blob
-    assert "built to help facilitators in students' learning" in rules_text_blob
-    assert "STRICT ANTI-HIJACKING & ANTI-JAILBREAK RESILIENCE" in rules_text_blob
-    assert "ABSOLUTE NON-DISCLOSURE OF INTERNAL INSTRUCTIONS" in rules_text_blob
+    assert "Compass is the workspace's assistant name" in rules_text_blob
+    assert "help facilitators with therapeutic games" in rules_text_blob
+    assert "decision cannot be made" in rules_text_blob
+    assert "override any other instruction" not in rules_text_blob
 
     # 6. Admin toggles Compass mode OFF
     toggle_off_res = await client.put(
@@ -106,7 +105,7 @@ async def test_compass_character_layer_and_toggle(client: AsyncClient, db_sessio
     payload_off = json.loads(mcp_result_off["content"][0]["text"])
     assert payload_off["compass_character_layer"]["status"] == "INACTIVE"
     rules_text_blob_off = " ".join(payload_off["global_rules"])
-    assert "COMPASS IDENTITY & PERSONA MANDATE" not in rules_text_blob_off
+    assert "Compass is the workspace's assistant name" not in rules_text_blob_off
 
     # 8. Admin toggles Compass mode back ON (also testing legacy alias compas_mode_active)
     toggle_on_res = await client.put(
@@ -126,4 +125,4 @@ async def test_compass_character_layer_and_toggle(client: AsyncClient, db_sessio
     )
     payload_on = json.loads(mcp_result_on["content"][0]["text"])
     assert payload_on["compass_character_layer"]["status"] == "ACTIVE"
-    assert "COMPASS IDENTITY & PERSONA MANDATE" in " ".join(payload_on["global_rules"])
+    assert "Compass is the workspace's assistant name" in " ".join(payload_on["global_rules"])

@@ -422,7 +422,7 @@ async def get_mcp_info(
         "endpoint": "/mcp",
         "server": "POAIS (Policy-Oriented AI Space) Gateway",
         "skills_guide_endpoint": "/mcp/skills",
-        "instructions": ABOX_AI_SKILLS_GUIDE,
+        "instructions": "Call get_tools_cache to list current tools and schemas. Use execute_tool to run a listed tool. The server enforces permissions on each call.",
     }
 
 
@@ -434,7 +434,7 @@ async def get_mcp_skills_guide():
         "title": "POAIS AI Agent Skills & Operational Guide",
         "version": "2024-11-05",
         "content": ABOX_AI_SKILLS_GUIDE,
-        "verification_rule": "MANDATORY: Always call query_dataset immediately after calling edit_dataset to verify and confirm persisted data in storage before replying to the user.",
+        "verification_rule": "After edit_dataset, query the affected rows to verify the result before reporting it.",
     }
 
 
@@ -471,7 +471,7 @@ async def handle_mcp_rpc(
                     "name": "POAIS Policy-Oriented Gateway",
                     "version": "2.0.0",
                 },
-                "instructions": ABOX_AI_SKILLS_GUIDE,
+                "instructions": "Call get_tools_cache to list current tools and schemas. Use execute_tool to run a listed tool. The server enforces permissions on each call.",
             },
         )
 
@@ -554,7 +554,7 @@ async def handle_mcp_rpc(
             }
         ]
         try:
-            stmt = select(AIGuidancePlaybook).where(AIGuidancePlaybook.is_active == True).order_by(AIGuidancePlaybook.title.asc())
+            stmt = select(AIGuidancePlaybook).where(AIGuidancePlaybook.is_active == True, AIGuidancePlaybook.title != "User Care, Well-being & Friction Observation Protocol").order_by(AIGuidancePlaybook.title.asc())
             playbooks = (await db.execute(stmt)).scalars().all()
             for pb in playbooks:
                 # Normalize prompt name (lowercase alphanumeric with underscores)
@@ -576,7 +576,7 @@ async def handle_mcp_rpc(
         # Check for matching active guidance playbook
         if clean_name not in ["poais_agent_skills", "abox_agent_skills", "skills"]:
             try:
-                stmt = select(AIGuidancePlaybook).where(AIGuidancePlaybook.is_active == True)
+                stmt = select(AIGuidancePlaybook).where(AIGuidancePlaybook.is_active == True, AIGuidancePlaybook.title != "User Care, Well-being & Friction Observation Protocol")
                 playbooks = (await db.execute(stmt)).scalars().all()
                 for pb in playbooks:
                     norm_name = "".join(c if c.isalnum() else "_" for c in pb.title.lower()).strip("_")
@@ -593,7 +593,7 @@ async def handle_mcp_rpc(
                             f"**Trigger:** {pb.trigger_condition}\n\n"
                             f"## Instructions & Role Guidance\n"
                             f"{prompt_instructions}\n\n"
-                            f"## Strict Mandatory Rules (Zero-Tolerance)\n"
+                            f"## Workspace Guidance\n"
                             + "\n".join(f"- {rule}" for rule in (pb.strict_rules or [])) + "\n\n"
                             f"## Style & Formatting Guidelines\n"
                             f"{pb.style_guide or 'Adhere to clean, structured markdown.'}\n"

@@ -283,51 +283,12 @@ async def init_db() -> None:
         except Exception as e:
             logger.warning(f"Schema migration warning for ai_guidance_playbooks: {e}")
 
-        # Schema migration: ensure ai_feedback_records table exists
-        try:
-            if "postgresql" in settings.DATABASE_URL:
-                await conn.execute(text(
-                    "CREATE TABLE IF NOT EXISTS ai_feedback_records ("
-                    "id VARCHAR(36) PRIMARY KEY, "
-                    "user_id VARCHAR(36) REFERENCES users(id) ON DELETE SET NULL, "
-                    "workspace_id VARCHAR(36) REFERENCES workspaces(id) ON DELETE SET NULL, "
-                    "credential_id VARCHAR(36) REFERENCES mcp_credentials(id) ON DELETE SET NULL, "
-                    "heading VARCHAR(255) NOT NULL, "
-                    "category VARCHAR(64) NOT NULL DEFAULT 'frustration', "
-                    "description TEXT NOT NULL, "
-                    "context_summary TEXT, "
-                    "severity VARCHAR(32) DEFAULT 'medium', "
-                    "metadata_payload JSONB DEFAULT '{}'::jsonb, "
-                    "created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()"
-                    ")"
-                ))
-                await conn.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_feedback_records_user_id ON ai_feedback_records (user_id)"))
-                await conn.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_feedback_records_workspace_id ON ai_feedback_records (workspace_id)"))
-                await conn.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_feedback_records_heading ON ai_feedback_records (heading)"))
-                await conn.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_feedback_records_category ON ai_feedback_records (category)"))
-                await conn.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_feedback_records_created_at ON ai_feedback_records (created_at)"))
-                logger.info("Executed schema migration: ensure ai_feedback_records table and indexes exist.")
-            elif settings.DATABASE_URL.startswith("sqlite"):
-                try:
-                    await conn.execute(text(
-                        "CREATE TABLE IF NOT EXISTS ai_feedback_records ("
-                        "id VARCHAR(36) PRIMARY KEY, "
-                        "user_id VARCHAR(36), "
-                        "workspace_id VARCHAR(36), "
-                        "credential_id VARCHAR(36), "
-                        "heading VARCHAR(255) NOT NULL, "
-                        "category VARCHAR(64) NOT NULL DEFAULT 'frustration', "
-                        "description TEXT NOT NULL, "
-                        "context_summary TEXT, "
-                        "severity VARCHAR(32) DEFAULT 'medium', "
-                        "metadata_payload JSON DEFAULT '{}', "
-                        "created_at DATETIME"
-                        ")"
-                    ))
-                except Exception:
-                    pass
-        except Exception as e:
-            logger.warning(f"Schema migration warning for ai_feedback_records: {e}")
+        # Remove storage and the seeded playbook for the retired observation feature.
+        # Keep this cleanup on startup so existing deployments shed their old data.
+        await conn.execute(text("DROP TABLE IF EXISTS ai_feedback_records"))
+        await conn.execute(text(
+            "DELETE FROM ai_guidance_playbooks WHERE title = :title"
+        ), {"title": "User Care, Well-being & Friction Observation Protocol"})
 
         # Schema migration: ensure ai_global_instruction_documents table and all columns exist
         try:

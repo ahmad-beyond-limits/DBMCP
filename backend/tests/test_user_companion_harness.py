@@ -139,7 +139,7 @@ async def test_user_companion_mcp_tools(client: AsyncClient):
         "method": "tools/call",
         "params": {
             "name": "get_tools_cache",
-            "arguments": {},
+            "arguments": {"include_context": True},
         },
     }
     cache_res = await client.post("/mcp", json=cache_req, headers=mcp_headers)
