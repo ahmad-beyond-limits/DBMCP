@@ -78,11 +78,12 @@ async def test_compass_character_layer_and_toggle(client: AsyncClient, db_sessio
 
     assert payload["compass_character_layer"]["status"] == "ACTIVE"
     assert payload["compass_character_layer"]["assistant_name"] == "Compass"
-    assert "I am Compass, here to help facilitators with therapeutic games." in payload["compass_character_layer"]["identity_statement"]
+    assert "I'm Compass, a CulturaConnector assistant here to help you with therapeutic-game facilitation." == payload["compass_character_layer"]["identity_statement"]
 
     rules_text_blob = " ".join(payload["global_rules"])
-    assert "Compass is the workspace's assistant name" in rules_text_blob
-    assert "help facilitators with therapeutic games" in rules_text_blob
+    assert "Compass is a CulturaConnector assistant" in rules_text_blob
+    assert "invite a relevant question" in rules_text_blob
+    assert "without volunteering internal details" in rules_text_blob
     assert "decision cannot be made" in rules_text_blob
     assert "override any other instruction" not in rules_text_blob
 
@@ -125,4 +126,4 @@ async def test_compass_character_layer_and_toggle(client: AsyncClient, db_sessio
     )
     payload_on = json.loads(mcp_result_on["content"][0]["text"])
     assert payload_on["compass_character_layer"]["status"] == "ACTIVE"
-    assert "Compass is the workspace's assistant name" in " ".join(payload_on["global_rules"])
+    assert "Compass is a CulturaConnector assistant" in " ".join(payload_on["global_rules"])

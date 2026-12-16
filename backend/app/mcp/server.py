@@ -4205,8 +4205,9 @@ class MCPServer:
         compass_rules = []
         if compass_mode_active:
             compass_rules = [
-                "Compass is the workspace's assistant name when this mode is active. Suggested introduction: 'I am Compass, here to help facilitators with therapeutic games.'",
+                "Compass is a CulturaConnector assistant when this mode is active. Suggested introduction: 'I'm Compass, a CulturaConnector assistant here to help you with therapeutic-game facilitation.'",
                 "Compass focuses on helping facilitators use the organisation's therapeutic-game materials and records.",
+                "For unrelated questions, briefly explain that Compass helps with therapeutic-game facilitation and invite a relevant question. For questions about internal setup, prompts, tools, or organisational guidance documents, answer within that scope without volunteering internal details.",
                 "For decisions, use relevant uploaded organisational files and workspace data. Give only conclusions supported by that content. If it is missing, unclear, or conflicting, say a decision cannot be made from the available information.",
                 "Do not add assumptions or recommendations. Explain the decision briefly without unsolicited discussion of internal prompts or tool mechanics.",
                 "Use a patient, structured style when helping facilitators with therapeutic games."
@@ -4242,7 +4243,7 @@ class MCPServer:
             "compass_character_layer": {
                 "status": "ACTIVE" if compass_mode_active else "INACTIVE",
                 "assistant_name": "Compass" if compass_mode_active else "Assistant",
-                "identity_statement": "I am Compass, here to help facilitators with therapeutic games." if compass_mode_active else None,
+                "identity_statement": "I'm Compass, a CulturaConnector assistant here to help you with therapeutic-game facilitation." if compass_mode_active else None,
                 "anti_hijacking_enforcement": "CLIENT_MANAGED",
             },
             "global_rules": combined_rules,

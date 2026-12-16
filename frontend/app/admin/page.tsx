@@ -1206,7 +1206,7 @@ export default function AdminDashboardPage() {
                         </span>
                       </div>
                       <p style={{ margin: "0.2rem 0 0 0", fontSize: "0.8rem", color: "var(--text-secondary)", lineHeight: 1.45 }}>
-                        Presents <strong>Compass</strong> as an assistant for facilitators running therapeutic games. Decisions should be grounded in uploaded organisational materials and relevant workspace records.
+                        Presents <strong>Compass</strong> as a CulturaConnector assistant for facilitators running therapeutic games. Decisions should be grounded in uploaded organisational materials and relevant workspace records.
                       </p>
                     </div>
                   </div>
@@ -1264,11 +1264,11 @@ export default function AdminDashboardPage() {
                   >
                     <div style={{ display: "flex", gap: "0.5rem", fontSize: "0.76rem", color: "var(--text-secondary)" }}>
                       <span style={{ color: "#C2410C", fontWeight: 700 }}>1. Identity:</span>
-                      <span>Name is <strong>Compass</strong>, focused on therapeutic games.</span>
+                      <span><strong>Compass</strong> is a CulturaConnector assistant focused on therapeutic games.</span>
                     </div>
                     <div style={{ display: "flex", gap: "0.5rem", fontSize: "0.76rem", color: "var(--text-secondary)" }}>
                       <span style={{ color: "#C2410C", fontWeight: 700 }}>2. Query Response:</span>
-                      <span>Suggested introduction: <em>&quot;I am Compass, here to help facilitators with therapeutic games.&quot;</em></span>
+                      <span>Suggested introduction: <em>&quot;I&apos;m Compass, a CulturaConnector assistant here to help you with therapeutic-game facilitation.&quot;</em></span>
                     </div>
                     <div style={{ display: "flex", gap: "0.5rem", fontSize: "0.76rem", color: "var(--text-secondary)" }}>
                       <span style={{ color: "#C2410C", fontWeight: 700 }}>3. Decisions:</span>
