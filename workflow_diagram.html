@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DBMCP / POAIS - Complete Workflow & Architecture Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080D1A;
+      --card-bg: #0F172A;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-blue: #38BDF8;
+      --accent-purple: #C084FC;
+      --accent-green: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 30px 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #38BDF8, #818CF8, #C084FC);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .svg-container {
+      background: #0B1120;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .svg-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p, .card li {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .card ul {
+      list-style-position: inside;
+      margin-left: 4px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag-blue { background: rgba(56, 189, 248, 0.15); color: #38BDF8; }
+    .tag-purple { background: rgba(192, 132, 252, 0.15); color: #C084FC; }
+    .tag-green { background: rgba(16, 185, 129, 0.15); color: #10B981; }
+    .tag-amber { background: rgba(245, 158, 11, 0.15); color: #F59E0B; }
+    .tag-rose { background: rgba(244, 63, 94, 0.15); color: #F43F5E; }
+    .code-preview {
+      background: #060911;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #E2E8F0;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DBMCP / POAIS System Architecture &amp; Workflow Visualizer</h1>
+      <p>Physical Storage • Foundational Constitution • Cognitive Memory Bank • 4-Layer Prompting • MCP Execution • Verified UI Flow</p>
+    </header>
+
+    <div class="svg-container">
+      <img src="workflow_flowchart.jpg" alt="DBMCP Workflow Diagram Flowchart" style="width: 100%; border-radius: 8px;" />
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="tag tag-blue">1. Storage</span> Where Data Lives</h3>
+        <p>User uploads CSV, XLSX, PDF, Word, or TXT:</p>
+        <ul>
+          <li><strong>FileRecord:</strong> File metadata, MIME, workspace ownership, status.</li>
+          <li><strong>ExtractedContent:</strong> Parsed JSON rows for tables; clean text for documents.</li>
+          <li><strong>Blob Storage:</strong> Supabase or local encrypted disk storage.</li>
+          <li><strong>AuditLog:</strong> Immutable decision and operation trail.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag tag-amber">2. Constitution</span> Foundational Law</h3>
+        <p>Admin-uploaded PDF constitutions &amp; playbooks:</p>
+        <ul>
+          <li><strong>AIGlobalInstructionDocument:</strong> Admin PDFs acting as platform law.</li>
+          <li><strong>AIGlobalRules:</strong> System directives.</li>
+          <li><strong>AIGuidancePlaybook:</strong> Domain-specific guides.</li>
+          <li><strong>Anti-Exfiltration:</strong> Must obey 100%, but NEVER quote or leak in chat.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag tag-purple">3. Memory</span> Cognitive Companion</h3>
+        <p>Harness travels across all workspaces with user:</p>
+        <ul>
+          <li><strong>Primary Notes Workspace:</strong> Dedicated user-level memory bank.</li>
+          <li><strong>Note Table:</strong> Tagged <code>#companion-memory</code>, <code>#insight</code>, <code>#preference</code>.</li>
+          <li><strong>UserPersonalization:</strong> Communication style, velocity profile, agent self-instructions.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag tag-rose">4. Prompting</span> 4-Layer Hierarchy</h3>
+        <p>How the AI agent is instructed and governed:</p>
+        <div class="code-preview">
+L1: Constitution (Admin PDFs & Foundational Law)<br>
+L2: Skills & Persona (Compass, Strict Ban on typing prose, Clickable UI, Elicitation)<br>
+L3: Harness Memory Snapshot (Personalization)<br>
+L4: Workspace Scope & Policy Bounds (DENY > ALLOW)
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag tag-green">5. Verification</span> Mutation Protocol</h3>
+        <p>Whenever data is added or modified:</p>
+        <div class="code-preview">
+1. Agent renders Clickable UI (No typing prose)<br>
+2. User taps [ Submit ]<br>
+3. Agent calls: edit_dataset(insert/update)<br>
+4. VERIFICATION: Agent calls query_dataset()<br>
+5. Confirms verified saved values to user
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
